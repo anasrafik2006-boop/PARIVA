@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PARIVA — Parapharmacie en ligne</title>
+  <meta name="description" content="PARIVA, parapharmacie en ligne : soins du visage, du corps, des cheveux et bien plus.">
+  <link rel="icon" href="assets/logo.jpeg">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="bg" aria-hidden="true"></div>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="header">
+
+    <a href="#accueil" class="brand">
+      <img src="assets/logo.jpeg" alt="Logo PARIVA">
+      <span><b>PARIVA</b><small>Parapharmacie en ligne</small></span>
+    </a>
+
+    <form class="search" role="search" id="headerSearch">
+      <input type="search" id="headerSearchInput" placeholder="Rechercher un produit..." aria-label="Rechercher un produit">
+      <button type="submit" aria-label="Rechercher">🔍</button>
+    </form>
+
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#accueil" class="active">Accueil</a>
+      <a href="#boutique">Boutique</a>
+      <a href="#promotions">Promotions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="lang" id="lang" role="group" aria-label="Langue"><button data-lang="fr" type="button">FR</button><button data-lang="en" type="button">EN</button><button data-lang="ar" type="button">AR</button></div>
+    <button class="icon-btn" id="favBtn" aria-label="Favoris">♡<span class="badge" id="favCount">0</span></button>
+    <button class="icon-btn" id="cartBtn" aria-label="Ouvrir le panier">🛒<span class="badge" id="cartCount">0</span></button>
+    <button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>
+
+  </header>
+
+  <main>
+
+    <!-- ===== ACCUEIL ===== -->
+    <section id="accueil" class="hero">
+      <div class="hero-text">
+        <span class="welcome">Bienvenue chez PARIVA</span>
+        <h1>Prenez soin de vous <em>naturellement</em></h1>
+        <p>Une parapharmacie en ligne pour votre beauté, votre santé et votre bien-être.</p>
+        <a class="btn" href="#boutique">Découvrir notre boutique</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="hero-badge">Jusqu'à<br><b>-40%</b></span>
+        <div class="hero-img" id="heroImg"></div>
+      </div>
+    </section>
+
+    <!-- Catégories -->
+    <section class="wrap" aria-labelledby="categoriesTitle">
+      <h2 id="categoriesTitle" class="sr">Catégories</h2>
+      <div class="cats" id="cats"></div>
+    </section>
+
+    <!-- Produits populaires -->
+    <section class="wrap">
+      <h2 class="title">🌿 Nos produits populaires</h2>
+      <div class="grid" id="popular"></div>
+    </section>
+
+    <!-- Produits en promotion -->
+    <section class="wrap" id="promotions">
+      <h2 class="title">🏷️ Produits en promotion</h2>
+      <div class="grid" id="promos"></div>
+    </section>
+
+    <!-- Avantages (livraison, paiement, service client) -->
+    <section class="wrap perks" id="perks"></section>
+
+    <!-- ===== BOUTIQUE ===== -->
+    <section id="boutique" class="wrap">
+      <h2 class="title">🛍️ Boutique</h2>
+
+      <div class="filters">
+        <input type="search" id="filterName" placeholder="Nom du produit..." aria-label="Recherche par nom">
+        <select id="filterCategory" aria-label="Catégorie"></select>
+        <input type="number" id="filterMinPrice" placeholder="Prix min (MAD)" min="0" aria-label="Prix minimum">
+        <input type="number" id="filterMaxPrice" placeholder="Prix max (MAD)" min="0" aria-label="Prix maximum">
+        <select id="filterSort" aria-label="Trier">
+          <option value="">Trier par...</option>
+          <option value="asc">Prix croissant</option>
+          <option value="desc">Prix décroissant</option>
+          <option value="rating">Meilleures notes</option>
+          <option value="pop">Popularité</option>
+        </select>
+        <button class="btn ghost" id="filterReset" type="button">Réinitialiser</button>
+      </div>
+
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="shop"></div>
+      <p class="empty" id="empty" hidden>Aucun produit ne correspond à votre recherche. Modifiez vos critères ou réinitialisez les filtres.</p>
+    </section>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="footer">
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="wrap contact">
+
+      <div>
+        <h2 class="title">✉️ Contact</h2>
+        <ul class="infos">
+          <li>📍 Beni Mellal centre ville </li>
+          <li>📞 07 17 85 65 38</li>
+          <li>📧 priva.pharm@contact.com</li>
+          <li>🕘 Lun–Sam : 9h00 – 20h00 · Dim : fermé</li>
+        </ul>
+      </div>
+
+      <form class="card-form" id="contactForm" novalidate>
+        <label>Nom complet *<input name="n" required></label>
+        <label>E-mail *<input name="e" type="email" required></label>
+        <label>Message *<textarea name="m" rows="4" required></textarea></label>
+        <p class="err" id="contactErr" role="alert"></p>
+        <button class="btn" type="submit">Envoyer le message</button>
+        <p class="ok" id="contactOk" hidden>Message simulé avec succès. Aucun envoi réel n'a été effectué.</p>
+      </form>
+
+    </section>
+
+    <p>© 2026 PARIVA — Votre bien-être, notre priorite.</p>
+  </footer>
+
+  <!-- ===== APERÇU RAPIDE D'UN PRODUIT (quick view) ===== -->
+  <aside class="quick" id="quick" hidden aria-label="Détails du produit"></aside>
+
+  <!-- ===== PANIER (caché au départ) ===== -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="drawer" id="cart" aria-hidden="true" aria-label="Panier">
+    <header>
+      <h3>Mon panier (<span id="cartTitleCount">0</span>)</h3>
+      <button class="icon-btn" data-close aria-label="Fermer">✕</button>
+    </header>
+
+    <div class="drawer-body" id="cartItems"></div>
+
+    <footer>
+      <div class="ship"><p id="shipTxt"></p><div class="bar"><i id="shipFill"></i></div></div>
+      <p class="sum"><span>Total</span><b id="cartTotal">0 MAD</b></p>
+      <button class="btn full" id="toCheckout">Commander</button>
+      <button class="btn ghost full" id="clearCart">Vider le panier</button>
+    </footer>
+  </aside>
+
+  <!-- ===== FAVORIS ===== -->
+  <aside class="drawer" id="favs" aria-hidden="true" aria-label="Favoris">
+    <header>
+      <h3>♥ Mes favoris</h3>
+      <button class="icon-btn" data-close aria-label="Fermer">✕</button>
+    </header>
+    <div class="drawer-body" id="favItems"></div>
+  </aside>
+
+  <!-- ===== COMMANDE (apparaît après « Commander ») ===== -->
+  <aside class="drawer" id="checkout" aria-hidden="true" aria-label="Finaliser ma commande">
+    <header>
+      <h3>🛒 Finaliser ma commande</h3>
+      <button class="icon-btn" data-close aria-label="Fermer">✕</button>
+    </header>
+
+    <ol class="steps">
+      <li class="on" id="stepInfo">Informations</li>
+      <li id="stepConfirmation">Confirmation</li>
+    </ol>
+
+    <form class="drawer-body" id="orderForm" novalidate>
+      <label>Nom complet *<input name="name" placeholder="Votre nom et prénom" autocomplete="off"></label>
+      <label>Téléphone *<input name="tel" placeholder="06 12 34 56 78" inputmode="tel" autocomplete="off"></label>
+      <label>Adresse *<input name="addr" placeholder="Votre adresse..." autocomplete="off"></label>
+      <label>Ville *<input name="city" placeholder="Votre ville" autocomplete="off"></label>
+      <label>Informations complémentaires (facultatif)<textarea name="note" rows="2"></textarea></label>
+      <div class="recap" id="recap"></div>
+      <p class="err" id="orderErr" role="alert"></p>
+      <button class="btn full" type="submit">✓ Confirmer la commande</button>
+    </form>
+
+    <div class="drawer-body done" id="orderDone" hidden>
+      <div class="check">✓</div>
+      <h3>Commande simulée avec succès</h3>
+      <p>Merci ! Il s'agit d'une démonstration : aucune commande réelle n'a été envoyée et aucune donnée personnelle n'a été enregistrée. Votre panier a été vidé.</p>
+      <button class="btn full" data-close>Retour à la boutique</button>
+    </div>
+  </aside>
+
+  <!-- ===== CONSEIL PARIVA (chat) ===== -->
+  <div id="chat">
+    <section id="chatPanel" hidden>
+      <header>
+        <div class="av">🌿</div>
+        <div><b>PARIVA Conseil</b><small id="chatSub"></small></div>
+        <button type="button" id="chatRestart">↻</button>
+        <button type="button" id="chatClose">✕</button>
+      </header>
+      <div id="chatMsgs" aria-live="polite"></div>
+      <div id="chatOpts"></div>
+    </section>
+    <button type="button" id="chatFab" class="ping" aria-expanded="false">🌿</button>
+  </div>
+
+  <a id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.600L3.200 29l7.100-2.100a12.500 12.500 0 0 0 5.700 1.400C23 28.300 28.600 22.700 28.600 15.800 28.600 8.800 23 3 16 3zm0 22.900c-1.900 0-3.700-.5-5.300-1.500l-.4-.2-4.200 1.200 1.300-4.100-.3-.4a10.200 10.200 0 0 1-1.600-5.400C5.500 9.900 10.200 5.300 16 5.300s10.500 4.600 10.500 10.300S21.800 25.900 16 25.900zm5.800-7.600c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.600 8.600 0 0 1-4.300-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.200 3.400 5.400 4.700 2 .8 2.800.9 3.800.7.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg></a>
+  <button type="button" id="toTop">↑</button>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
